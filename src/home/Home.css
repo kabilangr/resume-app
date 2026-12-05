@@ -191,3 +191,12 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__blob, .marquee__row, .hero__ping::after, .scroll-cue__dot, .hero__bokeh span { animation: none !important; }
 }
+
+/* Hero fairy lights (WebGL). Fades in once the first frame is drawn, then takes over from the
+   CSS bokeh and dot grid, which stay in the DOM as the fallback for phones, reduced motion,
+   Save-Data and browsers without WebGL. */
+.hero__lights { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.hero__lights.is-ready { opacity: 1; }
+.hero__lights > div, .hero__lights-canvas { width: 100%; height: 100%; }
+.hero__grid-dots, .hero__bokeh { transition: opacity 0.8s var(--ease-out); }
+.hero--lights .hero__grid-dots, .hero--lights .hero__bokeh { opacity: 0; }

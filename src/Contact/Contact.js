@@ -3,6 +3,7 @@ import { profile, socials } from '../data/portfolio';
 import { Reveal } from '../components/motion/Reveal';
 import { SocialLinks } from '../components/SocialLinks';
 import { LinkedInIcon, PinIcon } from '../components/icons';
+import { ContactBot } from './ContactBot';
 import './Contact.css';
 
 const linkedin = socials.find((s) => s.id === 'linkedin');
@@ -11,8 +12,8 @@ export const Contact = () => (
   <section id="contact" className="contact" aria-labelledby="contact-title" tabIndex={-1}>
     <div className="container">
       <Reveal direction="scale" className="contact__panel">
-        <span className="contact__glyph" aria-hidden="true">&lt;/&gt;</span>
-        <p className="eyebrow"><span aria-hidden="true">05 / </span>Contact</p>
+        <ContactBot />
+        <p className="eyebrow">say hello</p>
         <h2 id="contact-title">
           Let's build something <span className="grad">together</span>
         </h2>

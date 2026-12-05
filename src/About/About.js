@@ -44,7 +44,7 @@ export const About = () => {
   return (
     <section id="about" className="about" aria-labelledby="about-title" tabIndex={-1}>
       <div className="container">
-        <SectionHeading number="01" label="About" id="about-title" title="About" accent="me" />
+        <SectionHeading label="who I am, briefly" id="about-title" title="About" accent="me" />
         <div className="about__grid">
           <Reveal direction="left" className="about__text">
             <p className="lead">{profile.summary}</p>

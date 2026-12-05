@@ -5,6 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **3D fairy lights in the hero (Three.js + React Three Fiber).** Strings of café lights hang in real depth in front of
+  the portrait card, continuing the lights in the photo. They sway, follow the pointer with a slight parallax, and react
+  to the cursor: nearby bulbs brighten and the strings swing away, harder for a fast swipe. Desktop pointers only, with
+  WebGL; phones, reduced motion, Save-Data and browsers without WebGL keep the CSS bokeh. The scene is 2 draw calls,
+  pauses while the hero is off screen, and loads in its own chunk after the page is idle, so the hero image stays the LCP
+  element and the only preload.
+- **3D robot head in Contact.** The "Bot visor K" logo, built in 3D, replaces the `</>` watermark. It turns to look at
+  the cursor, spins when dragged and thrown (1:1 tracking, momentum projection, spring settle), and hops with happy eyes
+  when tapped. It renders only while something moves, so it also runs on phones; a horizontal drag spins it and a
+  vertical swipe still scrolls the page. The 2D logo head holds the same fixed box until the 3D head is ready, and stays
+  as the fallback (Save-Data, no WebGL). Reduced motion keeps drag-to-turn but drops follow, throw and hop.
+- **Tests.** 70 tests in 4 suites (60 before): gate tests for the hero lights and the robot (WebGL, reduced motion,
+  touch, Save-Data, off-screen pause, lazy mount).
+
+### Changed
+- **Experience timeline (desktop).** Each date is shown once: a large serif year range beside the rail ("2025 – now")
+  with the months and tenure under it ("Apr 2024 – Sep 2025 · 1 yr 6 mo"). The card keeps the date for screen readers.
+  The dangling "12/2025 -" next to the current role is gone.
+- **Section eyebrows.** The numbered caps labels ("03 / EXPERIENCE") are now Fraunces italic lines that say something
+  about the section ("six years, five teams"). Fraunces italic is now loaded, so the marquee italic is real, not slanted.
+- **Skills grid (desktop).** The AI-assisted card spans two columns, so the eight cards fill a 3×3 grid with no hole.
+- Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`; buttons press to `scale(0.96)`.
+- Dependencies: `three` 0.170 and `@react-three/fiber` 8 (React 18 compatible).
+
 ### Removed
 - The "Download résumé" buttons in the Hero and Contact sections, the `ResumeButton` component and `profile.resumePath`.
   The PDF generator now writes to `scripts/resume/out/` (git-ignored) so a deploy can never publish the file.

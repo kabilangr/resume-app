@@ -9,6 +9,7 @@ A warm, animated, fully responsive single-page portfolio, built with React.
 [**🌐 Live site: www.kabilan.me**](https://www.kabilan.me)
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-r170-000?logo=threedotjs&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?logo=framer&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-6-CA4245?logo=reactrouter&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/Hosted_on-GitHub_Pages-222?logo=github&logoColor=white)
@@ -21,6 +22,7 @@ A warm, animated, fully responsive single-page portfolio, built with React.
 
 - **Golden Hour Café theme**: cream light mode by default, plus a "Brick dusk" dark mode. The choice is saved and applied before first paint, so there is no flash.
 - **Reveal-card hero**: a Pixar-style cartoon that reveals a robot twin on pointer move or touch, with a typewriter role rotator.
+- **3D, interactive**: café fairy lights in real depth (Three.js + React Three Fiber) that swing away from the cursor, and a 3D robot-head logo in Contact that watches the cursor, spins when you throw it and hops when tapped. Lazy-loaded, paused off screen, with 2D fallbacks.
 - **Responsive from 320px up**: phones, tablets and desktop, in portrait and landscape, with touch and mouse input. Below 1024px a full-screen, focus-trapped mobile menu replaces the nav links.
 - **Motion with care**: scroll reveals, count-up stats, tilt cards and a scroll-drawn timeline, all of which respect `prefers-reduced-motion`.
 - **Accessible**: scripted colour-contrast checks, a single `<h1>`, keyboard and focus management, and `aria-hidden` on decorative elements.
@@ -42,6 +44,7 @@ A warm, animated, fully responsive single-page portfolio, built with React.
 
 - **React 18** (Create React App / `react-scripts` 5) and **React Router 6**
 - **Framer Motion** for animation, and **typewriter-effect** for the hero roles
+- **Three.js** and **React Three Fiber** for the hero lights and the Contact robot (one lazy chunk)
 - Plain CSS with design tokens as custom properties (`src/index.css`)
 - **gh-pages** for deployment, with a `404.html` copy for SPA routing
 

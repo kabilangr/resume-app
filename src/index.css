@@ -86,6 +86,16 @@
   --logo-ear:     #2b1912;                  /* inline Logo.js: ear pod fill */
   --logo-ear-stroke: #2b1912;
   --logo-hover-shadow: drop-shadow(0 4px 8px rgba(122, 47, 24, 0.35));
+
+  /* Hero fairy lights (WebGL, src/home/FairyLightsScene.js). Decorative, aria-hidden.
+     On cream, additive light disappears, so the bulbs use normal blending: a pale core that reads
+     on the brick wall of the card, inside an amber halo that reads on the cream page. */
+  --fairy-bulb:  #f09a2c;
+  --fairy-core:  #fff6e0;
+  --fairy-wire:  #6b4a2e;
+  --fairy-blend: normal;
+  --fairy-halo:  0.55;
+  --fairy-wire-alpha: 0.4;
 }
 
 /* ===== Dark: Brick dusk (optional) ===== */
@@ -160,6 +170,13 @@
   --logo-ear:     #412a1f;
   --logo-ear-stroke: #f6ecdd;
   --logo-hover-shadow: drop-shadow(0 0 10px rgba(255, 207, 122, 0.45));
+
+  --fairy-bulb:  #ffb648;
+  --fairy-core:  #fff4d6;
+  --fairy-wire:  #0e0603;
+  --fairy-blend: additive;
+  --fairy-halo:  0.7;
+  --fairy-wire-alpha: 0.55;
 }
 
 /* ===== Shared (both modes): replaces the whole old non-colour :root block ===== */
@@ -178,7 +195,8 @@
   --fs-lead:    clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
   --fs-body:    1rem;                                      /* 16px, never below */
   --fs-small:   0.875rem;                                  /* 14px */
-  --fs-label:   0.8125rem;                                 /* 13px eyebrow, caps */
+  --fs-label:   0.8125rem;                                 /* 13px caps labels (badges, scroll cue) */
+  --fs-eyebrow: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);   /* italic serif eyebrow, 17 -> 20px */
 
   --lh-tight: 1.04;
   --lh-snug:  1.2;
@@ -267,6 +285,15 @@
 
   --stage-h-land:  clamp(220px, 70svh, 320px);                   /* landscape compact: 262 @375, 273 @390 */
 }
+
+/* 3D robot in Contact (src/Contact/RobotScene.js). The same constants as the logo mark in
+   src/navigation/Logo.js; the ears follow --logo-ear like the 2D logo. Decorative only. */
+:root {
+  --bot-shell: #f6ecdd;
+  --bot-visor: #1a1220;
+  --bot-glow:  #6fdcff;
+  --bot-gold:  #ffcf7a;
+}
 @media (max-width: 480px) {
   :root { --section-pad-y: var(--section-pad-y-phone); }
 }
@@ -275,7 +302,7 @@
 }
 
 /* Display type and the SOFT axis */
-h1, h2, h3, h4, .logo__word, .hero__name, .hero__stat-num, .marquee__row, .contact__glyph, .ring__initials,
+h1, h2, h3, h4, .logo__word, .hero__name, .hero__stat-num, .marquee__row, .ring__initials,
 .langs__greeting:not([lang="ta"]) {
   font-family: var(--font-display);
   font-variation-settings: var(--fvs-display);
@@ -341,6 +368,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4 {
+  text-wrap: balance;
   font-family: var(--font-display);
   letter-spacing: var(--tracking-tight);
   line-height: var(--lh-snug);
@@ -349,7 +377,7 @@ h1, h2, h3, h4 {
 h2 { font-size: var(--fs-h2); font-weight: var(--fw-bold); }
 h3 { font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
 h4 { font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: inherit; }
 :focus:not(:focus-visible) { outline: none; }

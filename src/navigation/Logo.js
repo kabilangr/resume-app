@@ -67,6 +67,16 @@ function FullLogo() {
   );
 }
 
+// The robot head alone, used as the static stand-in for the 3D robot in Contact (before WebGL
+// loads, or instead of it on Save-Data and without WebGL).
+export function BotMark({ size = 160, className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" width={size} height={size} focusable="false" aria-hidden="true">
+      <FullLogo />
+    </svg>
+  );
+}
+
 export function Logo({ className = '', size = 40 }) {
   return (
     <span className={`logo ${className}`.trim()} aria-hidden="true">
