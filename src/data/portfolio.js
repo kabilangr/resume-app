@@ -199,16 +199,16 @@ export const projects = [
   {
     id: 'quote-commerce',
     title: 'Quote Management & Commerce Platform',
-    description: 'Quote management and commerce workflows in one platform.',
+    description: 'Quote management and commerce workflows in one platform, built as NestJS microservices on Azure with Cosmos DB.',
     categories: ['Web'],
-    tags: ['React', 'Node.js'],
+    tags: ['React', 'NestJS', 'Azure', 'Cosmos DB'],
   },
   {
     id: 'company-website',
     title: 'Company Website with AI ChatBot',
     description: 'A company website with an integrated AI chatbot.',
     categories: ['Web', 'AI'],
-    tags: ['Next.js', 'NestJS', 'Azure'],
+    tags: ['Next.js', 'Payload CMS', 'Azure'],
   },
   {
     id: 'zoho-apps',
@@ -219,10 +219,10 @@ export const projects = [
   },
   {
     id: 'wasfat',
-    title: 'Wasfat App UX',
-    description: 'User experience and interface work for the Wasfat app.',
-    categories: ['Mobile'],
-    tags: ['UX', 'Mobile'],
+    title: 'Wasfat App UX & Web App',
+    description: 'User experience and interface work for the Wasfat app, plus a React web app on a serverless Python backend (AWS Lambda and DynamoDB).',
+    categories: ['Mobile', 'Web'],
+    tags: ['React', 'Python', 'Lambda', 'DynamoDB'],
   },
   {
     id: 'sothebys-crm',

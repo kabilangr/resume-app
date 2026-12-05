@@ -77,16 +77,16 @@ describe('structure', () => {
 });
 
 describe('controller', () => {
-  test('Web filter shows 4 of 6 projects', () => {
+  test('Web filter shows 5 of 6 projects', () => {
     renderAt('/');
     const web = document.querySelector('.filter[data-filter="Web"]');
     fireEvent.click(web);
     expect(web).toHaveAttribute('aria-pressed', 'true');
-    expect(document.getElementById('count')).toHaveTextContent('Showing 4 of 6 projects');
+    expect(document.getElementById('count')).toHaveTextContent('Showing 5 of 6 projects');
     const hidden = Array.from(document.querySelectorAll('.project[data-poster]')).filter(
       (p) => p.hidden || p.hasAttribute('hidden') || p.getAttribute('aria-hidden') === 'true' || p.classList.contains('is-hidden')
     );
-    expect(hidden).toHaveLength(2);
+    expect(hidden).toHaveLength(1);
   });
 
   test('skills group button toggles aria-pressed', () => {
