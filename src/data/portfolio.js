@@ -1,9 +1,16 @@
 // Single source of truth for all portfolio content.
-// Hero images are WebP files in public/img/hero (four widths each), generated from the 16:9 scene
-// JPGs in src/assets/portrait/ without cropping, so the reveal mask stays aligned.
 const P = process.env.PUBLIC_URL || '';
-const HERO_WIDTHS = [640, 960, 1280, 1600];
-const heroUrl = (kind, w) => `${P}/img/hero/portrait-${kind}-${w}.webp`;
+
+// Photos for the stage poster and the About figure. Same-origin files in public/img/portrait,
+// so they never taint the WebGL canvas.
+const portraitUrl = (name, ext) => `${P}/img/portrait/${name}.${ext}`;
+export const photos = {
+  tall: { webp: portraitUrl('portrait-tall-1200', 'webp'), jpg: portraitUrl('portrait-tall-1200', 'jpg'), w: 716, h: 896 },
+  square: { webp: portraitUrl('portrait-square-1000', 'webp'), jpg: portraitUrl('portrait-square-1000', 'jpg'), w: 616, h: 616 },
+  wide: { webp: portraitUrl('portrait-wide-1200', 'webp'), jpg: portraitUrl('portrait-wide-1200', 'jpg'), w: 1200, h: 750 },
+  heroAlt: 'Portrait of Kabilan GR',
+  aboutAlt: 'Kabilan GR seated at a walnut table in front of a plain grey backdrop',
+};
 
 export const profile = {
   name: 'Kabilan GR',
@@ -25,22 +32,8 @@ export const profile = {
     'Lead Full-Stack Developer with 6+ years of experience building web, mobile and desktop products with React, React Native, Node.js and Java. I lead teams, own architecture and product decisions as a software architect and product owner, and ship across Web, Android, iOS and Desktop.',
   summaryMore:
     'Beyond day-to-day product work I build with AI-assisted development, orchestrate multi-agent and multi-model LLM workflows, and design IoT and embedded systems on ESP32, Arduino and Raspberry Pi.',
-  portraitAlt: 'Pixar-style illustration of Kabilan GR smiling at a wooden café table under fairy lights',
-  // Hero reveal portrait: two aligned full-scene 16:9 images (same wall, masks and
-  // plant; only the person and the robot differ). They are
-  // shown in a framed card and cropped with object-fit: cover. If either is null the
-  // hero falls back to kabilan-portrait.jpg and a CSS/SVG robotic layer.
-  portrait: {
-    cartoon: heroUrl('cartoon', 1280),
-    robot: heroUrl('robot', 1280),
-    // Must stay byte-identical to the preload in public/index.html (after %PUBLIC_URL% is replaced).
-    cartoonSrcSet: HERO_WIDTHS.map((w) => `${heroUrl('cartoon', w)} ${w}w`).join(', '),
-    robotSet: HERO_WIDTHS.map((w) => ({ w, url: heroUrl('robot', w) })),
-    sizes: '(min-width: 1024px) 1350px, (min-width: 768px) 1000px, 112vw',
-  },
   contactLead:
     'Full-stack web and mobile, AI agent orchestration and IoT. The quickest way to reach me is LinkedIn.',
-  heroStat: 'years building for Web, Android, iOS and Desktop',
 };
 
 export const stats = {
@@ -61,55 +54,35 @@ export const socials = [
   },
 ];
 
-// Self-assessed working proficiency, rounded steps (not a measured metric).
-export const coreStack = [
-  { label: 'React / RN', aria: 'React and React Native', level: 90, hue: 'var(--cat-frontend)', icon: 'react' },
-  { label: 'Node.js', aria: 'Node.js', level: 80, hue: 'var(--cat-backend)', icon: 'node' },
-  { label: 'TS / JS', aria: 'TypeScript and JavaScript', level: 90, hue: 'var(--cat-cloud)', icon: 'ts' },
-  { label: 'Flutter', aria: 'Flutter', level: 70, hue: 'var(--cat-mobile)', icon: 'flutter' },
-  { label: 'AI agents', aria: 'AI agents, multi-model', level: 80, hue: 'var(--cat-agents)', icon: 'agents' },
-  { label: 'IoT / Embedded', aria: 'IoT and embedded', level: 70, hue: 'var(--cat-iot)', icon: 'chip' },
-];
-
 export const skillCategories = [
   {
     id: 'frontend',
     short: 'Frontend',
     title: 'Frontend',
-    hue: 'var(--cat-frontend)',
-    icon: 'browser',
     items: ['React.js', 'Next.js', 'React Native', 'Angular', 'Angular Material', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SCSS'],
   },
   {
     id: 'backend',
     short: 'Backend',
     title: 'Backend & Data',
-    hue: 'var(--cat-backend)',
-    icon: 'database',
     items: ['Node.js', 'Express.js', 'NestJS', 'Spring Boot', 'Core Java', 'Kotlin', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQS'],
   },
   {
     id: 'mobile',
     short: 'Mobile',
     title: 'Mobile',
-    hue: 'var(--cat-mobile)',
-    icon: 'phone',
     items: ['Android', 'iOS', 'React Native', 'Flutter / Dart'],
   },
   {
     id: 'cloud',
     short: 'Cloud',
     title: 'Cloud & DevOps',
-    hue: 'var(--cat-cloud)',
-    icon: 'cloud',
     items: ['Azure', 'AWS', 'Git / GitHub / GitLab / Bitbucket', 'CI/CD'],
   },
   {
     id: 'vibe',
     short: 'Vibe Coding',
     title: 'AI-Assisted Dev / Vibe Coding',
-    hue: 'var(--cat-vibe)',
-    icon: 'vibe',
     highlight: true,
     items: ['Claude Code', 'Cursor', 'GitHub Copilot', 'v0 / Lovable / Bolt', 'Prompt engineering', 'Spec-driven development'],
   },
@@ -117,8 +90,6 @@ export const skillCategories = [
     id: 'agents',
     short: 'Agents',
     title: 'AI Agent Orchestration & Multi-Agent',
-    hue: 'var(--cat-agents)',
-    icon: 'agents',
     highlight: true,
     items: ['Claude Agent SDK', 'MCP servers', 'LangGraph', 'CrewAI', 'AutoGen', 'Tool use / function calling', 'RAG', 'Vector DBs', 'Multi-model routing', 'On-device LLMs (LiteRT-LM)'],
   },
@@ -126,8 +97,6 @@ export const skillCategories = [
     id: 'iot',
     short: 'IoT',
     title: 'Hardware & IoT',
-    hue: 'var(--cat-iot)',
-    icon: 'chip',
     highlight: true,
     items: ['ESP32', 'Arduino', 'Raspberry Pi', 'Sensors & actuators', 'MQTT', 'Embedded C/C++', 'MicroPython'],
   },
@@ -135,8 +104,6 @@ export const skillCategories = [
     id: 'process',
     short: 'Process',
     title: 'Ways of Working',
-    hue: 'var(--cat-process)',
-    icon: 'users',
     items: ['Agile / Scrum', 'JIRA', 'ClickUp', 'CRM (Freshworks)', 'Team leadership & mentoring'],
   },
 ];
@@ -199,10 +166,10 @@ export const featuredProject = {
   tagline:
     'A private, on-device personal finance app built in Flutter for Android and iOS.',
   features: [
-    { icon: 'wallet', text: 'Tracks accounts, transactions, credit cards, loans, money with friends and family, and investments.' },
-    { icon: 'chart', text: '31 problem detectors, financial-health scores and forecasting.' },
-    { icon: 'lock', text: 'Encrypted SQLite with hardware-backed keys (Android Keystore/StrongBox, iOS Secure Enclave).' },
-    { icon: 'shield', text: 'No backend, no account and no analytics.' },
+    { text: 'Tracks accounts, transactions, credit cards, loans, money with friends and family, and investments.' },
+    { text: '31 problem detectors, financial-health scores and forecasting.' },
+    { text: 'Encrypted SQLite with hardware-backed keys (Android Keystore/StrongBox, iOS Secure Enclave).' },
+    { text: 'No backend, no account and no analytics.', inList: false },
   ],
   privacy: ['No backend', 'No account', 'No analytics'],
   mathi: {
@@ -228,7 +195,6 @@ export const projects = [
     description: 'A platform for allocating work to people and tracking their learning.',
     categories: ['Web'],
     tags: ['React', 'Node.js'],
-    hue: 'var(--cat-backend)',
   },
   {
     id: 'quote-commerce',
@@ -236,7 +202,6 @@ export const projects = [
     description: 'Quote management and commerce workflows in one platform.',
     categories: ['Web'],
     tags: ['React', 'Node.js'],
-    hue: 'var(--cat-vibe)',
   },
   {
     id: 'company-website',
@@ -244,7 +209,6 @@ export const projects = [
     description: 'A company website with an integrated AI chatbot.',
     categories: ['Web', 'AI'],
     tags: ['Next.js', 'NestJS', 'Azure'],
-    hue: 'var(--cat-agents)',
   },
   {
     id: 'zoho-apps',
@@ -252,7 +216,6 @@ export const projects = [
     description: 'Multi-platform applications and APK tooling built at Zoho.',
     categories: ['Mobile', 'Web'],
     tags: ['Android', 'Kotlin', 'Web'],
-    hue: 'var(--cat-mobile)',
   },
   {
     id: 'wasfat',
@@ -260,7 +223,6 @@ export const projects = [
     description: 'User experience and interface work for the Wasfat app.',
     categories: ['Mobile'],
     tags: ['UX', 'Mobile'],
-    hue: 'var(--cat-iot)',
   },
   {
     id: 'sothebys-crm',
@@ -268,7 +230,6 @@ export const projects = [
     description: 'CRM customisation and Freshworks modules.',
     categories: ['CRM'],
     tags: ['Freshworks', 'CRM'],
-    hue: 'var(--cat-cloud)',
   },
 ];
 
@@ -298,4 +259,3 @@ export const languages = [
     note: 'My mother tongue, and the language Valam and Mathi are named in.',
   },
 ];
-export const spokenLanguages = languages.map((l) => l.name);
