@@ -77,6 +77,9 @@
   .rings { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ring__dial { width: 112px; height: 112px; }
   .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Asymmetric middle row: the AI-assisted card spans two columns, so 8 cards fill a 3x3 grid
+     with no hole at the end and no reordering (DOM order = reading order). */
+  .skills__item[data-cat='vibe'] { grid-column: span 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ring__icon svg, .ring__dial { transition: none; }

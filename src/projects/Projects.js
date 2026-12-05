@@ -58,7 +58,7 @@ export const Projects = () => {
     <section ref={sectionRef} id="projects" className="projects" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="projects__wash" aria-hidden="true" />
       <div className="container">
-        <SectionHeading number="04" label="Projects" id="projects-title" title="Projects" />
+        <SectionHeading label="things I have shipped" id="projects-title" title="Projects" />
         <AnimatePresence initial={false}>
           {showFeatured ? (
             <motion.div

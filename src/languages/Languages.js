@@ -148,7 +148,7 @@ export const Skills = () => {
   return (
     <section ref={sectionRef} id="skills" className="skills" aria-labelledby="skills-title" tabIndex={-1}>
       <div className="container">
-        <SectionHeading number="02" label="Skills" id="skills-title" title="Skills" />
+        <SectionHeading label="what I build with" id="skills-title" title="Skills" />
         <div className="rings-wrap">
           <ul className="rings">
             {coreStack.map((item, i) => (
@@ -164,7 +164,7 @@ export const Skills = () => {
         <ul className="skills__grid">
           <AnimatePresence mode={reduced ? 'sync' : 'popLayout'}>
             {visible.map((cat) => (
-              <motion.li key={cat.id} className="skills__item" {...itemMotion}>
+              <motion.li key={cat.id} className="skills__item" data-cat={cat.id} {...itemMotion}>
                 <SkillCategoryCard cat={cat} reduced={reduced} />
               </motion.li>
             ))}

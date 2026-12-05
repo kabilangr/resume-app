@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { useInViewPause } from '../hooks/useInViewPause';
 import { SocialLinks } from '../components/SocialLinks';
 import { RevealPortrait } from './RevealPortrait';
+import { HeroLights } from './HeroLights';
 import './Home.css';
 
 const MARQUEE = 'build · ship · architect · orchestrate · ';
@@ -112,6 +113,8 @@ const Home = () => {
         </div>
         </motion.div>
       </div>
+      {/* In front of the card: the lights hang between the viewer and the café wall. */}
+      <HeroLights heroRef={heroRef} />
       <a className="scroll-cue" href="#about" aria-label="Scroll to About section">
         <span className="scroll-cue__mouse" aria-hidden="true"><span className="scroll-cue__dot" /></span>
         <span className="scroll-cue__label" aria-hidden="true">Scroll</span>

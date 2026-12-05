@@ -11,10 +11,6 @@
   background-position: 0 0, 100% 100%;
 }
 .contact__panel > * { position: relative; max-width: 100%; }
-.contact__glyph {
-  position: absolute !important; right: 4%; top: -10%; font-family: var(--font-display); font-weight: var(--fw-bold);
-  font-size: clamp(5rem, 4rem + 12vw, 12rem); line-height: 1; opacity: 0.06; white-space: nowrap; pointer-events: none; color: var(--color-text);
-}
 .contact__panel h2 { font-size: var(--fs-h2); }
 .contact__panel .lead { max-width: 56ch; }
 .contact__actions { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; align-items: stretch; }
@@ -27,3 +23,22 @@
   .contact__actions { flex-direction: row; flex-wrap: wrap; justify-content: center; width: auto; }
   .contact__actions .btn { width: auto; }
 }
+
+/* 3D robot head (ContactBot.js). The box is a fixed size and always holds the 2D logo head, so
+   the lazy 3D head cross-fades in place with no layout shift. Decorative: aria-hidden. */
+.contact__bot-wrap { display: grid; justify-items: center; gap: var(--space-2); margin-bottom: calc(-1 * var(--space-2)); }
+.contact__bot { position: relative; width: clamp(160px, 22vw, 220px); aspect-ratio: 1; display: grid; place-items: center; }
+.contact__bot-mark { width: 72%; height: auto; transition: opacity 0.5s var(--ease-out); filter: drop-shadow(0 18px 24px rgba(122, 47, 24, 0.22)); }
+.contact__bot-scene { position: absolute; inset: -18%; opacity: 0; transition: opacity 0.6s var(--ease-out); pointer-events: none; }
+.contact__bot-scene > div, .contact__bot-canvas { width: 100%; height: 100%; }
+.contact__bot.is-ready .contact__bot-scene { opacity: 1; }
+.contact__bot.is-ready .contact__bot-mark { opacity: 0; }
+/* Grab affordance only once the 3D head is live. pan-y: a horizontal drag spins the head, a
+   vertical swipe still scrolls the page on touch screens. */
+.contact__bot.is-ready { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.contact__bot.is-ready:active { cursor: grabbing; }
+.contact__bot-hint {
+  visibility: hidden; font-family: var(--font-display); font-variation-settings: var(--fvs-display); font-style: italic;
+  font-size: var(--fs-small); color: var(--color-text-muted);
+}
+.contact__bot.is-ready + .contact__bot-hint { visibility: visible; }

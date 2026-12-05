@@ -8,6 +8,35 @@ import './workExperience.css';
 
 // Cards slide in from the side: 40px on the alternating desktop layout, only 24px on the
 // single-rail phone layout so the hidden state stays close to the screen edge.
+// Month names come from Intl (the page is lang="en"), not a hand-written table.
+const MONTH_FMT = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+// "04/2024" -> { m: 4, y: 2024 }
+const parse = (s) => {
+  const [m, y] = s.split('/').map(Number);
+  return { m, y };
+};
+const monthName = (s) => {
+  const { m, y } = parse(s);
+  return MONTH_FMT.format(new Date(y, m - 1, 1));
+};
+// "2024 – 2025", "2025 – now", or one year when a role starts and ends in the same year.
+const yearRange = (start, end) => {
+  const a = parse(start).y;
+  if (!end) return `${a} – now`;
+  const b = parse(end).y;
+  return a === b ? `${a}` : `${a} – ${b}`;
+};
+// Inclusive month count, so 01/2020 to 01/2021 reads "1 yr 1 mo", matching how CVs count it.
+const tenure = (start, end) => {
+  const a = parse(start);
+  const now = new Date();
+  const b = end ? parse(end) : { m: now.getMonth() + 1, y: now.getFullYear() };
+  const months = Math.max(1, (b.y - a.y) * 12 + (b.m - a.m) + 1);
+  const yrs = Math.floor(months / 12);
+  const mos = months % 12;
+  return [yrs ? `${yrs} yr` : '', mos ? `${mos} mo` : ''].filter(Boolean).join(' ');
+};
+
 const wideTimeline = () =>
   typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
 
@@ -40,12 +69,18 @@ function TimelineItem({ job, index, reduced }) {
   return (
     <li className={`timeline__item ${index % 2 === 0 ? 'is-left' : 'is-right'}`} data-current={current ? 'true' : undefined}>
       <Node className="timeline__node" aria-hidden="true" {...nodeProps} />
-      <p className="timeline__date-side" aria-hidden="true">
-        {job.start} - {current ? '' : job.end}
-      </p>
+      {/* Desktop only: the date as a large serif year range beside the rail. Screen readers get the
+          date from the card, so this copy is aria-hidden and the card copy is visually hidden there. */}
+      <div className="timeline__date-side" aria-hidden="true">
+        <span className="timeline__years">{yearRange(job.start, job.end)}</span>
+        <span className="timeline__span">
+          {monthName(job.start)} – {current ? 'today' : monthName(job.end)} · {tenure(job.start, job.end)}
+        </span>
+      </div>
       <Card className="timeline__card" {...cardMotion}>
         <p className="timeline__date">
-          {job.start} - {current ? <span className="badge">Present</span> : job.end}
+          <span className="timeline__date-range">{job.start} - {current ? '' : job.end}</span>
+          {current ? <span className="badge">Present</span> : null}
         </p>
         <h3 className="timeline__role">{job.role}</h3>
         <p className="timeline__company">
@@ -67,7 +102,7 @@ export const WorkExperience = () => {
   return (
     <section id="experience" className="experience" aria-labelledby="experience-title" tabIndex={-1}>
       <div className="container">
-        <SectionHeading number="03" label="Experience" id="experience-title" title="Experience" />
+        <SectionHeading label="six years, five teams" id="experience-title" title="Experience" />
         <div className="timeline" ref={ref}>
           <div className="timeline__rail" aria-hidden="true">
             <motion.div className="timeline__line" style={{ scaleY: reduced ? 1 : scaleY }} />
