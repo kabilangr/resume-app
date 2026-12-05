@@ -1,26 +1,17 @@
 {
   "files": {
-    "main.css": "/static/css/main.6868a69a.css",
-    "main.js": "/static/js/main.9f0eca20.js",
-    "fairy-lights.js": "/static/js/fairy-lights.21153152.chunk.js",
-    "robot.js": "/static/js/robot.f378bafe.chunk.js",
+    "main.css": "/static/css/main.c9a70e33.css",
+    "main.js": "/static/js/main.bf81b269.js",
+    "poster.js": "/static/js/poster.169824a3.chunk.js",
     "static/js/787.ec610b0e.chunk.js": "/static/js/787.ec610b0e.chunk.js",
-    "static/js/274.769d9cef.chunk.js": "/static/js/274.769d9cef.chunk.js",
-    "static/media/kabilan-portrait.jpg": "/static/media/kabilan-portrait.863170ecc5ac7f3ed3c9.jpg",
-    "static/media/coach.jpg": "/static/media/coach.4880390a4a510bc3987a.jpg",
-    "static/media/home.jpg": "/static/media/home.b01b9ddacb47d7fbc50f.jpg",
-    "static/media/wealth.jpg": "/static/media/wealth.4a0af90d8685040eb6f0.jpg",
-    "static/media/valam-icon.png": "/static/media/valam-icon.ba08ccb81ffc2d239434.png",
     "index.html": "/index.html",
-    "main.6868a69a.css.map": "/static/css/main.6868a69a.css.map",
-    "main.9f0eca20.js.map": "/static/js/main.9f0eca20.js.map",
-    "fairy-lights.21153152.chunk.js.map": "/static/js/fairy-lights.21153152.chunk.js.map",
-    "robot.f378bafe.chunk.js.map": "/static/js/robot.f378bafe.chunk.js.map",
-    "787.ec610b0e.chunk.js.map": "/static/js/787.ec610b0e.chunk.js.map",
-    "274.769d9cef.chunk.js.map": "/static/js/274.769d9cef.chunk.js.map"
+    "main.c9a70e33.css.map": "/static/css/main.c9a70e33.css.map",
+    "main.bf81b269.js.map": "/static/js/main.bf81b269.js.map",
+    "poster.169824a3.chunk.js.map": "/static/js/poster.169824a3.chunk.js.map",
+    "787.ec610b0e.chunk.js.map": "/static/js/787.ec610b0e.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.6868a69a.css",
-    "static/js/main.9f0eca20.js"
+    "static/css/main.c9a70e33.css",
+    "static/js/main.bf81b269.js"
   ]
 }
