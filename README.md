@@ -86,7 +86,7 @@ Content (roles, experience, skills, projects) lives in [`src/data/portfolio.js`]
 
 ## 📚 More documentation
 
-- [Developer guide](docs/DEVELOPMENT.md): deployment, custom domain and content editing. Its theme and layout sections describe the earlier design.
+- [Developer guide](docs/DEVELOPMENT.md): how the poster works, testing, deployment, custom domain and content editing.
 - [Changelog](CHANGELOG.md)
 
 ## 📬 Connect

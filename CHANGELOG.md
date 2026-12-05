@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Favicon and cleanup] - 2026-12-05
+
+### Added
+- **New icon set.** A black K on a signal-orange tile, matching the Printed Portrait design: `favicon.svg`,
+  `favicon.ico` (16/32/48), PNG favicons, a 180px `apple-touch-icon.png`, and 192/512px icons in `public/icons/`.
+- **Web manifest** (`public/site.webmanifest`), linked from `public/index.html`.
+
+### Changed
+- `public/logo.svg` is now the K mark. Icon links use `?v=4` to bust cached icons.
+- `docs/DEVELOPMENT.md` rewritten for the Printed Portrait design.
+
+### Removed
+- Unused dependencies: `@react-three/fiber`, `framer-motion`, `typewriter-effect`, `font-awesome` and
+  `@testing-library/user-event`.
+
 ## [Printed portrait] - 2026-12-05
 
 A full redesign of https://www.kabilan.me from the "Golden Hour Café" look to a Swiss-poster look. The content, the
@@ -36,10 +51,12 @@ live title and description, and the section URLs carry over.
 - The cream theme, the dark mode and the theme toggle, the cartoon and robot reveal, the typewriter, the burger menu,
   the 3D fairy lights, the 3D robot logo and their tests, assets and hero WebP files.
 - `src/home`, `About`, `Contact`, `navigation`, `components`, `hooks` and `assets`, plus the café OG image.
-- `@react-three/fiber`, `framer-motion`, `typewriter-effect` and `font-awesome` are no longer imported. They are still
-  listed in `package.json`; removing them is a follow-up.
+- `@react-three/fiber`, `framer-motion`, `typewriter-effect` and `font-awesome` are no longer imported (removed from
+  `package.json` in the next release).
 
-## [Unreleased]
+## [3D lights and robot] - 2026-12-05
+
+Shipped on the Golden Hour Café design and replaced the same day by Printed portrait.
 
 ### Added
 - **3D fairy lights in the hero (Three.js + React Three Fiber).** Strings of café lights hang in real depth in front of
@@ -204,7 +221,7 @@ The Café ember and Midnight + lime palettes are gone. Light is the default, and
 - **Share previews.** Link previews show the illustration instead of the favicon.
 - **Contrast drift.** The contrast check reads the real tokens, so it cannot fall out of step with the palette.
 
-## [Unreleased] - 2026-11-22
+## [Single-page rebuild] - 2026-11-22
 
 Rebuild of the site as a single-page developer portfolio for Kabilan GR, served at https://www.kabilan.me.
 
