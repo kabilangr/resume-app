@@ -297,7 +297,11 @@ async function boot(ctx) {
       const tagsY = y + H - m;
       c.font = font(500, 22, F_B); c.fillText(p.tags.join(' · '), x + m, tagsY);
       let size = 96, lines = [p.title];
-      for (; size >= 48; size -= 4) { c.font = font(800, size, F_D); lines = wrap(c, p.title, 448); if (lines.length <= 4) break; }
+      // Shrink until the title fits in 4 lines and no single word overflows the poster width.
+      for (; size > 40; size -= 4) {
+        c.font = font(800, size, F_D); lines = wrap(c, p.title, 448);
+        if (lines.length <= 4 && lines.every((l) => c.measureText(l).width <= 448)) break;
+      }
       c.font = font(800, size, F_D);
       const lh = size * 0.95, by = tagsY - 44 - (lines.length - 1) * lh;
       lines.forEach((l, j) => c.fillText(l, x + m, by + j * lh));
