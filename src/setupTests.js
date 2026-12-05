@@ -73,7 +73,18 @@ global.__setMatchMedia = (matches = {}) => {
   installMatchMedia();
 };
 
+// jsdom has no WebGL and no ResizeObserver. getContext -> null makes hasGL2() false, so the poster
+// never loads three and the CSS-only fallback (.fb) stays. Tests that need a stub override it.
+class MockResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 beforeEach(() => {
+  HTMLCanvasElement.prototype.getContext = () => null;
+  window.ResizeObserver = MockResizeObserver;
+  global.ResizeObserver = MockResizeObserver;
   window.IntersectionObserver = MockIntersectionObserver;
   global.IntersectionObserver = MockIntersectionObserver;
   mediaState.matches = {};
@@ -85,7 +96,6 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = () => {};
   window.scrollTo = () => {};
   window.localStorage.clear();
-  document.documentElement.removeAttribute('data-theme');
   document.body.style.overflow = '';
   document.documentElement.style.overflow = '';
   observers.length = 0;

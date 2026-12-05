@@ -3,6 +3,42 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Printed portrait] - 2026-12-05
+
+A full redesign of https://www.kabilan.me from the "Golden Hour Café" look to a Swiss-poster look. The content, the
+live title and description, and the section URLs carry over.
+
+### Added
+- **Swiss poster design.** Signal orange, ink and white, set in Big Shoulders Display and Schibsted Grotesk. A kinetic
+  name, a marquee band on the poster and a footer marquee link to LinkedIn.
+- **WebGL cloth poster printed with his portrait.** Three.js r170, loaded as a lazy chunk. The cloth can be dragged,
+  rippled and hit by a gust. Skills raise flags, the experience shows a career ribbon and each project has a poster.
+- **Print tools.** A halftone print lens under the cursor, a print-plate toggle, a grid and rulers overlay and magnetic
+  buttons.
+- **Face-lock shader.** Keeps the face pixel-identical through every effect, with tests.
+- **Pause control** next to `prefers-reduced-motion`.
+- **Static fallback.** A `<picture>` of the same portrait (tall above 1024px, square below) when WebGL is missing or the
+  poster chunk fails. Three portrait crops live in `public/img/portrait/`, and a new 1200×630 `og-kabilan-gr.jpg`.
+- **Legacy routes.** `/home`, `/about`, `/languages`, `/workExperience`, `/projects` and `/contact` redirect to the
+  matching anchor on `/`. The old `#hero` and `#experience` hashes are aliased.
+- **Tests.** 25 Jest tests in 2 suites: markup parity with the design source, StrictMode mount and unmount, and an
+  abort during the lazy boot.
+
+### Changed
+- The site is one page of static section components in `src/site/`. Two scripts (`posterUI.js` and `poster.js`) drive the
+  interaction, each with a full cleanup.
+- `public/index.html`: new fonts link, `theme-color` `#FFFFFF`, two media-matched portrait preloads and the new OG image.
+  The title, description, canonical and JSON-LD are unchanged.
+- `npm run test:responsive` and `scripts/check-contrast.js` are rewritten for the new markup and colour tokens.
+- Known: CLS in the hero is about 0.01 (the web-font swap, also present in the design source), well under the 0.1 limit.
+
+### Removed
+- The cream theme, the dark mode and the theme toggle, the cartoon and robot reveal, the typewriter, the burger menu,
+  the 3D fairy lights, the 3D robot logo and their tests, assets and hero WebP files.
+- `src/home`, `About`, `Contact`, `navigation`, `components`, `hooks` and `assets`, plus the café OG image.
+- `@react-three/fiber`, `framer-motion`, `typewriter-effect` and `font-awesome` are no longer imported. They are still
+  listed in `package.json`; removing them is a follow-up.
+
 ## [Unreleased]
 
 ### Added
