@@ -10,8 +10,6 @@
   --c-on-ink:#FFFFFF;
   --c-focus:#141414;
   --img-edge:rgb(0 0 0 / .10);
-  --grid-fill:rgb(255 79 0 / .14);
-  --grid-edge:rgb(20 20 20 / .45);
   --font-display:"Big Shoulders Display","Big Shoulders","Arial Narrow",system-ui,sans-serif;
   --font-body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-tamil:"Catamaran","Noto Sans Tamil","Tamil Sangam MN",sans-serif;
@@ -37,7 +35,7 @@
   --ins-x:3.8462%; --ins-y:3.125%;
   --rig-l:-5.769%; --rig-w:111.538%; --rig-ar:2.9 / 0.5;
   --radius-pill:999px; --radius-0:0;
-  --z-stage:1; --z-nav:10; --z-grid:30; --z-skip:40;
+  --z-stage:1; --z-nav:10; --z-skip:40;
   --ease-out:cubic-bezier(.2,0,0,1); --dur-press:100ms; --dur-state:150ms; --dur-live:400ms;
 }
 @media (min-width:1024px){
@@ -121,7 +119,6 @@ html.is-still .nav-ink{transition:none}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:var(--radius-pill);font-weight:500;color:var(--c-ink);text-decoration:none;white-space:nowrap;transition:background-color var(--dur-state) var(--ease-out)}
 .nav-links a[aria-current="true"],.brand[aria-current="true"]{text-decoration:underline 2px;text-underline-offset:6px}
 @media (hover:hover){ .nav-links a:hover{background:var(--c-tint)} }
-.grid-btn{margin-left:auto}
 .nav-end{flex:none;display:flex;align-items:center}
 .nav .btn{font-size:var(--fs-small)}
 .pause .ico-play{display:none}
@@ -133,7 +130,6 @@ html.is-still .pause .ico-pause{display:none}
   .nav-row2{flex-wrap:wrap;gap:var(--space-1);padding:var(--space-1) var(--gutter);border-bottom:1px solid var(--c-rule-soft)}
   .nav-links{overflow-x:auto;scrollbar-width:none;max-width:100%}
   .nav-links::-webkit-scrollbar{display:none}
-  .grid-btn{margin-left:0}
   .nav-end{position:fixed;top:6px;right:var(--gutter);z-index:calc(var(--z-nav) + 1)}
 }
 @media (max-width:480px){ .nav-links a{padding:0 8px} }
@@ -405,20 +401,3 @@ html.is-still .flag-glyph.is-waving{animation:none}
 .foot-links{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
 .foot-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 10px;font-weight:600;color:var(--c-ink)}
 @media (max-width:480px){ .foot-in{flex-direction:column;align-items:flex-start} .foot-links{margin-left:-10px} }
-
-/* grid toy */
-.grid-overlay{position:fixed;inset:0;pointer-events:none;z-index:var(--z-grid)}
-.grid-cols{max-width:var(--container);height:100%;margin-inline:auto;padding-inline:var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
-.grid-cols>div{background:var(--grid-fill);box-shadow:inset 1px 0 var(--grid-edge),inset -1px 0 var(--grid-edge)}
-@media (max-width:1023px){ .grid-cols{grid-template-columns:repeat(8,minmax(0,1fr))} .grid-cols>div:nth-child(n+9){display:none} }
-@media (max-width:480px){ .grid-cols{grid-template-columns:repeat(4,minmax(0,1fr))} .grid-cols>div:nth-child(n+5){display:none} }
-.ruler-layer{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:var(--z-grid)}
-.ruler-h{position:absolute;left:0;width:100%;height:1px;background:var(--c-ink)}
-.ruler-v{position:absolute;top:0;width:1px;height:100%;background:var(--c-ink)}
-.ruler-plus{position:absolute;width:15px;height:15px;margin:-7px 0 0 -7px}
-.ruler-plus::before,.ruler-plus::after{content:"";position:absolute;background:var(--c-ink)}
-.ruler-plus::before{left:0;top:7px;width:15px;height:1px}
-.ruler-plus::after{left:7px;top:0;width:1px;height:15px}
-.ruler-tag{position:absolute;margin:10px 0 0 10px;padding:2px 8px;background:var(--c-ink);color:var(--c-on-ink);font:600 14px/1.45 var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap}
-.grid-bar{position:fixed;left:16px;bottom:16px;z-index:calc(var(--z-grid) + 1);max-width:calc(100vw - 32px);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);padding:var(--space-2) var(--space-3);background:var(--c-paper);border:1px solid var(--c-ink);font-size:var(--fs-small)}
-.grid-bar p{font-weight:500}

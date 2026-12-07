@@ -18,7 +18,6 @@ export default function Nav() {
               ))}
               <span className="nav-ink" aria-hidden="true"></span>
             </nav>
-            <button type="button" className="btn btn-line btn-sm grid-btn" id="grid-btn"><span className="btn-label">Show grid</span></button>
           </div>
           <div className="nav-end">
             <button type="button" className="btn btn-line btn-sm pause" id="pause">

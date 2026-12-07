@@ -9,7 +9,6 @@ import Work from './Work';
 import Projects from './Projects';
 import Contact from './Contact';
 import Footer from './Footer';
-import GridUI from './GridUI';
 import { startPosterUI } from './posterUI';
 import { startPoster } from './poster';
 
@@ -29,7 +28,6 @@ export const SiteMarkup = React.memo(function SiteMarkup() {
         <Contact />
       </main>
       <Footer />
-      <GridUI />
     </>
   );
 });

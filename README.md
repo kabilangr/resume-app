@@ -23,7 +23,7 @@ A Swiss-poster, fully responsive single-page portfolio with a cloth poster print
 - **A cloth poster printed with his portrait**: a WebGL cloth (Three.js r170, loaded lazily) that you can drag, ripple or hit with a gust. It reacts as you scroll: flags for skills, a career ribbon for experience and a poster per project.
 - **Print tools**: a halftone print lens under the cursor and a print-plate toggle show the same photo as a two-ink print.
 - **The face stays untouched**: a face-lock shader keeps the face pixel-identical through every effect, and tests guard it.
-- **Small toys**: a grid and rulers overlay, and magnetic buttons.
+- **Small toys**: magnetic buttons.
 - **Motion with care**: a Pause control and `prefers-reduced-motion` both stop the motion.
 - **Works without WebGL**: a static `<picture>` fallback shows the same portrait on a hanging poster, and every section stays reachable.
 - **Responsive from 360px up**: phones, tablets and desktop, checked by a script. A scripted colour-contrast check covers the colour pairs.
