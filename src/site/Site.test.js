@@ -41,7 +41,7 @@ const norm = (el) => {
   return clone.outerHTML;
 };
 
-const PARTS = ['header.nav', '#top', '.stage-col', '#about', '#skills', '#work', '#projects', '#contact', 'footer.foot', '.grid-overlay'];
+const PARTS = ['header.nav', '#top', '.stage-col', '#about', '#skills', '#work', '#projects', '#contact', 'footer.foot'];
 
 const cleanLeftovers = () => {
   expect(window.__poster).toBeUndefined();
@@ -59,6 +59,8 @@ afterEach(() => {
 
 describe('markup parity with B2', () => {
   const b2 = new DOMParser().parseFromString(fs.readFileSync(B2, 'utf8'), 'text/html');
+  // the grid toggle was removed from the site after the B2 prototype
+  b2.querySelectorAll('#grid-btn').forEach((n) => n.remove());
   const host = document.createElement('div');
   host.innerHTML = renderToStaticMarkup(<SiteMarkup />);
 

@@ -1,4 +1,4 @@
-/* State machine, HTML twins, filters, kinetic type, grid toy and fold. Works with or without WebGL.
+/* State machine, HTML twins, filters, kinetic type and fold. Works with or without WebGL.
    Any failure leaves the static page intact.
 
    Port of the classic <script> in docs/site-build/redesign-b2/index.html (B2 lines 751-1525).
@@ -9,7 +9,7 @@
    - timeouts, rAFs, observers and the WAAPI marquee are tracked and cancelled in cleanup;
    - async continuations (fonts, clipboard) are no-ops once cleanup has run;
    - cleanup restores what the script added to the DOM (html classes, the kinetic h1, footer padding,
-     rulers and grid, is-linked and other transient classes) and deletes window.__posterUI.
+     is-linked and other transient classes) and deletes window.__posterUI.
    Calling start, cleanup and start again gives the same DOM as calling start once. */
 
 var TRACKED_HTML_CLASSES = ['has-ink', 'hs-anim', 'is-still', 'is-folded'];
@@ -47,7 +47,7 @@ export function startPosterUI() {
 
   /* Variables that cleanup reads. B2 declares them inside the try; here they are hoisted so cleanup
      works even if the setup threw halfway. */
-  var stage, caption, gridLabel, overlay, gridBar, rulerLayer, rulers = [], plateBtn, navInk, footEl;
+  var stage, caption, navInk, footEl;
   var mags = [], copyBtns = [], footAnim = null, KIN = [], stageHiddenSnap = null, api = null;
   var evalTimer = 0, tapTimer = 0, ctaTimer = 0, rt = 0;
   var scrollRaf = 0, kinRaf = 0, inkRaf = 0, magRaf = 0, padRaf = 0;
@@ -59,8 +59,7 @@ export function startPosterUI() {
     var tools = $('.stage-tools');
     if (stage) stageHiddenSnap = stage.hidden;
     var pauseBtn = $('#pause'), pauseLabel = $('#pause .btn-label');
-    var gridBtn = $('#grid-btn'), foldBtn = $('#fold-btn');
-    gridLabel = $('#grid-btn .btn-label');
+    var foldBtn = $('#fold-btn');
     var showAll = $('#skills-all'), count = $('#count');
     var contactCta = $('#contact-cta'), valamLink = $('#valam-link'), featured = $('.featured');
     var sections = $$('[data-section]'), secByName = {};
@@ -299,7 +298,7 @@ export function startPosterUI() {
       if (k === 'ArrowLeft' || k === 'ArrowRight') step(k === 'ArrowRight' ? 1 : -1);
       else if (k === 'Enter' || k === ' ' || k === 'Spacebar') ripple();
       else if (k === 'Home') clearSel(true);
-      else if ((k === 'Escape' || k === 'Esc') && !gridOn) clearSel(false);
+      else if (k === 'Escape' || k === 'Esc') clearSel(false);
       else return;
       e.preventDefault();
     });
@@ -444,7 +443,6 @@ export function startPosterUI() {
     var onLive = function (isOn) {
       setCaption(isOn ? captionFor(current || 'hero') : STILL_CAPTION);
       tools.hidden = !isOn;
-      if (plateBtn) { plateBtn.hidden = !isOn; if (!isOn && plateOn) setPlate(false); }
     };
 
     /* ---------- fold (T and P) ---------- */
@@ -600,50 +598,10 @@ export function startPosterUI() {
       if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { if (dead) return; if (!kinWave) relock(); else kinDirty = true; }).catch(function () {});
     };
 
-    /* ---------- grid-reveal toy ---------- */
-    var gridOn = false;
-    overlay = $('.grid-overlay'); gridBar = $('.grid-bar'); rulerLayer = $('.ruler-layer');
-    var setGrid = function (isOn) {
-      gridOn = isOn;
-      overlay.hidden = !isOn; gridBar.hidden = !isOn;
-      gridLabel.textContent = isOn ? 'Hide grid' : 'Show grid';
-      if (!isOn) { clearRulers(); setPlate(false); }
-      else rulerLayer.style.height = doc.documentElement.scrollHeight + 'px';
-      emit('postergrid', { on: isOn });
-    };
-    var clearRulers = function () { rulers.forEach(function (r) { r.forEach(function (n) { n.remove(); }); }); rulers = []; };
-    var dropRuler = function (x, y) {
-      rulerLayer.style.height = doc.documentElement.scrollHeight + 'px';
-      if (rulers.length >= 4) rulers.shift().forEach(function (n) { n.remove(); });
-      var hL = el('div', 'ruler-h'); hL.style.top = y + 'px';
-      var vL = el('div', 'ruler-v'); vL.style.left = x + 'px';
-      var plus = el('div', 'ruler-plus'); plus.style.left = x + 'px'; plus.style.top = y + 'px';
-      var tag = el('div', 'ruler-tag', 'x ' + Math.round(x) + ' · y ' + Math.round(y)); tag.style.left = x + 'px'; tag.style.top = y + 'px';
-      [hL, vL, plus, tag].forEach(function (n) { rulerLayer.appendChild(n); });
-      rulers.push([hL, vL, plus, tag]);
-    };
-    on(gridBtn, 'click', function () { setGrid(!gridOn); });
-    on($('#grid-hide'), 'click', function () { setGrid(false); gridBtn.focus({ preventScroll: true }); });
-    on($('#rulers-clear'), 'click', function () { clearRulers(); });
-    plateBtn = $('#plate-btn');
-    var plateOn = false;
-    var setPlate = function (isOn) {
-      plateOn = !!isOn;
-      plateBtn.textContent = plateOn ? 'Show photo' : 'Show print plate';
-      emit('posterplate', { on: plateOn });
-    };
-    on(plateBtn, 'click', function () { setPlate(!plateOn); });
-    on(doc, 'click', function (e) {
-      if (!gridOn) return;
-      if (e.target.closest && e.target.closest('a,button,input,select,textarea,[tabindex]:not([tabindex="-1"]),#stage')) return;
-      dropRuler(e.pageX, e.pageY);
-    });
+    /* ---------- Escape clears the skills or work selection ---------- */
     on(doc, 'keydown', function (e) {
-      var t = e.target, tag = t && t.tagName;
-      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable);
-      if (e.altKey && e.code === 'KeyG' && !typing) { e.preventDefault(); setGrid(!gridOn); return; }
+      var t = e.target;
       if (e.key !== 'Escape' && e.key !== 'Esc') return;
-      if (gridOn) { setGrid(false); return; }
       if (t === stage) return;
       if (secByName.skills.contains(t)) pressGroup(null, 'key');
       else if (secByName.work.contains(t)) pressEntry(null, 'key');
@@ -863,15 +821,6 @@ export function startPosterUI() {
     });
     h1Snaps = [];
     safe(function () { if (footEl) footEl.style.paddingBottom = ''; });
-    safe(function () {
-      rulers.forEach(function (r) { r.forEach(function (n) { n.remove(); }); });
-      rulers = [];
-      if (rulerLayer) { rulerLayer.textContent = ''; rulerLayer.style.height = ''; }
-    });
-    safe(function () { if (overlay) overlay.hidden = true; });
-    safe(function () { if (gridBar) gridBar.hidden = true; });
-    safe(function () { if (gridLabel) gridLabel.textContent = 'Show grid'; });
-    safe(function () { if (plateBtn) plateBtn.textContent = 'Show print plate'; });
     safe(function () {
       Array.prototype.slice.call(doc.querySelectorAll('.is-linked')).forEach(function (e) { e.classList.remove('is-linked'); });
       Array.prototype.slice.call(doc.querySelectorAll('.project.fade-in')).forEach(function (e) { e.classList.remove('fade-in'); });

@@ -28,7 +28,7 @@ One scrolling page at `/`. The nav links scroll to these sections, in this order
   unmounts cleanly.
 - **`src/site/posterUI.js`** (`startPosterUI()`) owns the DOM side: nav state and scroll tracking (an
   IntersectionObserver plus a short lock while the page scrolls to a section), the section state on
-  `data-board-state`, project filters, the Pause button, the grid and rulers overlay, magnetic buttons and the kinetic
+  `data-board-state`, project filters, the Pause button, magnetic buttons and the kinetic
   name. It talks to the poster through DOM `CustomEvent`s (`posterstate`, `posterripple`, ...). Every listener, timer
   and observer is tracked and removed on cleanup.
 - **`src/site/poster.js`** (`startPoster()`) is the WebGL cloth. It loads `three` as a lazy chunk
